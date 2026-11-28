@@ -25,6 +25,7 @@
     return el("div", { class: "cabecera-juego" }, [el("h2", { text: titulo }), sub ? el("p", { class: "sub", text: sub }) : null]);
   }
   function porcentaje(a, b) { return b ? Math.round(a / b * 100) : 0; }
+  function txtAciertos(n) { return n + (n === 1 ? " acierto" : " aciertos"); }
 
   function pantallaFinal(cont, o) {
     limpiar(cont);
@@ -93,7 +94,7 @@
     function pregunta() {
       limpiar(cont);
       var p = ronda[i];
-      var marcador = el("span", { text: aciertos + " aciertos" });
+      var marcador = el("span", { text: txtAciertos(aciertos) });
       var opciones = el("div", { class: "opciones" });
       var retro = el("div", { class: "retro oculto", "aria-live": "polite" });
       var sig = el("button", {
@@ -113,7 +114,7 @@
             limpiar(retro);
             retro.appendChild(el("strong", { text: op.ok ? "¡Correcto! " : "No es la mejor opción. " }));
             retro.appendChild(document.createTextNode(p.e));
-            marcador.textContent = aciertos + " aciertos";
+            marcador.textContent = txtAciertos(aciertos);
             sig.classList.remove("oculto");
             sig.focus();
           }
@@ -251,7 +252,7 @@
       function carta() {
         limpiar(cont);
         var c = ronda[i];
-        var marcador = el("span", { text: aciertos + " aciertos" });
+        var marcador = el("span", { text: txtAciertos(aciertos) });
         var retro = el("div", { class: "retro oculto", "aria-live": "polite" });
         var sig = el("button", {
           class: "boton oculto", type: "button", text: i + 1 < ronda.length ? "Siguiente" : "Ver resultado",
@@ -272,7 +273,7 @@
           });
           var ok = f === c.f;
           if (ok) aciertos++; else falladas.push(c);
-          marcador.textContent = aciertos + " aciertos";
+          marcador.textContent = txtAciertos(aciertos);
           retro.className = "retro " + (ok ? "bien" : "mal");
           retro.textContent = ok ? "¡Bien! Se hace " + NOMBRE_FASE[c.f].toLowerCase() + "." : "Se hace " + NOMBRE_FASE[c.f].toLowerCase() + " (" + D.guias[c.t].nombre + ").";
           sig.classList.remove("oculto");
