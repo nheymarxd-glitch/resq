@@ -42,8 +42,8 @@ solo habla de desastres naturales.
 
 ## 4. Cerrar el acceso a su app y conectarlo
 
-1. En Cloudflare, agreguen la variable `ORIGEN_PERMITIDO` con la dirección de su app, sin la carpeta: por ejemplo
-   `https://su-usuario.github.io`. Así otras páginas web no pueden usar su IA. (Después de esto, la prueba del paso 3 da
+1. En Cloudflare, agreguen la variable `ORIGEN_PERMITIDO` con la dirección de su app, sin la carpeta:
+   `https://nheymarxd-glitch.github.io`. Así otras páginas web no pueden usar su IA. (Después de esto, la prueba del paso 3 da
    «Origen no permitido»; es lo esperado.)
 2. En la app, en `js/config.js`, pongan `IA_URL: "https://resq-ia.SU-USUARIO.workers.dev"`.
 3. En el chatbot aparece la casilla «Usar IA (en prueba)», con el aviso de no escribir datos personales.

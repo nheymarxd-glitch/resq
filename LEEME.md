@@ -1,7 +1,10 @@
 # App web ResQ – Misión Supervivencia
 
 App web del proyecto ResQ (Escuadrón ResQ, Tecnología para el Emprendimiento). Funciona en el celular y en la computadora, se
-abre desde un enlace y se puede instalar como app. No necesita servidor propio: se publica gratis y queda disponible las 24 horas.
+abre desde un enlace y se puede instalar como app. Está publicada gratis en GitHub Pages y disponible las 24 horas:
+
+- **Dirección de la app:** <https://nheymarxd-glitch.github.io/resq/>
+- **Repositorio público:** <https://github.com/nheymarxd-glitch/resq>
 
 ## Qué tiene
 
@@ -19,26 +22,31 @@ abre desde un enlace y se puede instalar como app. No necesita servidor propio: 
 Las guías, el chatbot y los juegos salen del mismo archivo, `js/datos.js`, con el texto de la página web de ResQ. Para cambiar
 un contenido, se edita ahí y se actualiza todo.
 
-## 1. Publicarla gratis (GitHub Pages)
+## 1. Dónde está publicada y cómo cambiarla
 
-1. Creen una cuenta gratuita en <https://github.com> (piden tener al menos 13 años).
-2. Arriba a la derecha: **+ → New repository**. Nombre: `resq`. Márquenlo como **Public** y creen el repositorio.
-3. En el repositorio: **Add file → Upload files**. Arrastren **todo el contenido** de esta carpeta `resq-app` (los archivos
-   `index.html`, `sw.js`, `manifest.webmanifest` y las carpetas `css`, `js`, `img` e `ia`), no la carpeta misma. Luego **Commit changes**.
-4. **Settings → Pages**. En «Build and deployment», elijan **Deploy from a branch**, rama **main** y carpeta **/ (root)**. Guarden.
-5. En uno o dos minutos la app queda en `https://SU-USUARIO.github.io/resq/`. Esa es la dirección para la web y la app.
+Se publicó el 28/11/2026 en el repositorio público `resq`, con GitHub Pages desde la rama `main` y la carpeta raíz. Lleva el
+contenido de esta carpeta y el archivo vacío `.nojekyll`, que le pide a GitHub publicar los archivos tal cual.
 
-Otra opción igual de gratuita es Netlify (<https://app.netlify.com/drop>): se arrastra la carpeta y da un enlace. Conviene
-crear una cuenta para que el sitio quede a su nombre.
+Para cambiar algo hay dos caminos. Conviene usar siempre el mismo, para que esta carpeta y GitHub no queden distintos:
+
+- **Desde el proyecto:** se cambia el archivo en esta carpeta y se le pide a Claude que la vuelva a subir.
+- **Desde GitHub:** se abre el archivo en el repositorio, se toca el lápiz, se edita y se pulsa **Commit changes**. Después
+  hay que pasar el mismo cambio a esta carpeta.
+
+La app publicada se actualiza sola en unos minutos. En los celulares donde ya está instalada, el cambio aparece la próxima vez
+que la abran con internet.
+
+Si algún día hay que publicarla en otra cuenta: repositorio público nuevo, **Add file → Upload files** con **el contenido** de
+esta carpeta (no la carpeta misma) y **Settings → Pages → Deploy from a branch**, rama `main`, carpeta `/ (root)`.
 
 ## 2. Poner el botón en la página web de Canva
 
 En el editor de Canva, seleccionen el botón (por ejemplo «Jugar» o «App ResQ»), toquen el ícono de enlace y peguen la dirección.
 Pueden enlazar directo a una sección:
 
-- los botones «CHATBOT» de la web → `https://SU-USUARIO.github.io/resq/#chat` (el chatbot queda disponible las 24 horas);
-- un botón «Quiz» → `…/resq/#quiz`;
-- un botón «Juegos» → `…/resq/` (la pantalla de inicio con todos los juegos).
+- los botones «CHATBOT» de la web → `https://nheymarxd-glitch.github.io/resq/#chat` (el chatbot queda disponible las 24 horas);
+- un botón «Quiz» → `https://nheymarxd-glitch.github.io/resq/#quiz`;
+- un botón «Juegos» → `https://nheymarxd-glitch.github.io/resq/` (la pantalla de inicio con todos los juegos).
 
 Después, **Publicar los cambios** en Canva.
 
@@ -47,7 +55,7 @@ Después, **Publicar los cambios** en Canva.
 Para seguir cumpliendo con App Inventor, su app puede abrir esta app web:
 
 1. En la pantalla del juego, agreguen un **WebViewer** (paleta «Interfaz de usuario»).
-2. En sus propiedades, pongan la dirección en **HomeUrl**.
+2. En sus propiedades, pongan `https://nheymarxd-glitch.github.io/resq/` en **HomeUrl**.
 3. Si quieren abrirla desde un botón: en Bloques, `cuando BotónJugar.Clic → llamar WebViewer1.IrAUrl` con la dirección.
 
 Si el WebViewer no guarda los puntajes al cerrar la app, el juego sigue funcionando: solo se pierde el registro de esa sesión.
@@ -58,7 +66,7 @@ Si el WebViewer no guarda los puntajes al cerrar la app, el juego sigue funciona
 - `IA_URL`: vacío = chatbot con las guías (opción 1). Con la dirección del intermediario = opción 2 (ver `ia/LEEME-IA.md`).
 - `META_QUIZ`: porcentaje de la hipótesis H5 (70).
 
-En GitHub se edita con el lápiz del archivo y **Commit changes**; la app se actualiza sola en uno o dos minutos.
+Se cambia como cualquier otro archivo (ver la sección 1).
 
 ## 5. Sin conexión e instalación
 
