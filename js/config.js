@@ -2,7 +2,7 @@
 window.RESQ_CONFIG = {
   // Enlace de la página web de ResQ en Canva. Aparece como botón «Ir a la web de ResQ».
   // Ejemplo: "https://resq.my.canva.site/". Si está vacío, el botón no se muestra.
-  WEB_RESQ_URL: "",
+  WEB_RESQ_URL: "https://okixd.my.canva.site/resq",
 
   // Opción 2 del chatbot (inteligencia artificial). Dirección del intermediario publicado en Cloudflare Workers.
   // Ejemplo: "https://resq-ia.tu-usuario.workers.dev". Si está vacío, el chatbot usa solo la opción 1

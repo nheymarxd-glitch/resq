@@ -82,6 +82,8 @@ h2:focus { outline: none; }
 }
 .boton-tema small { color: var(--gris); }
 .boton-web { background: var(--amarillo); color: var(--texto); }
+a.boton-web { display: flex; flex-direction: column; align-items: center; text-decoration: none; margin: 0 0 16px; font-size: 1.15rem; }
+.boton-web-sub { display: block; font-weight: 400; font-size: .85rem; margin-top: 2px; }
 .boton-web:hover, .boton-web:focus-visible { background: #e0a800; color: var(--texto); }
 :focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
 

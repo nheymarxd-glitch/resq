@@ -33,12 +33,15 @@
       el("h2", { text: "Prepárate. Protégete. Actúa." }),
       el("p", { text: "Aprende qué hacer ante sismos, inundaciones, incendios forestales y deslizamientos jugando y preguntando." })
     ]));
+    if (C.WEB_RESQ_URL) {
+      vista.appendChild(el("a", { class: "boton boton-web", href: C.WEB_RESQ_URL, target: "_blank", rel: "noopener" }, [
+        el("span", { text: "🌐 Infórmate más" }),
+        el("small", { class: "boton-web-sub", text: "Guías completas en la página web de ResQ" })
+      ]));
+    }
     vista.appendChild(el("nav", { class: "mosaico", "aria-label": "Secciones de la app" }, TILES.map(function (t) {
       return el("a", { class: "tile", href: t.h }, [el("span", { class: "tile-icono", "aria-hidden": "true", text: t.i }), el("span", { class: "tile-titulo", text: t.t }), el("span", { class: "tile-sub", text: t.s })]);
     })));
-    if (C.WEB_RESQ_URL) {
-      vista.appendChild(el("a", { class: "boton boton-web", href: C.WEB_RESQ_URL, target: "_blank", rel: "noopener", text: "🌐 Infórmate en la web de ResQ" }));
-    }
     vista.appendChild(telefonos());
   }
 
