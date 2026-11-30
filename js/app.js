@@ -52,9 +52,22 @@
     numeros: { nombre: "Números de emergencia", icono: "☎️" }
   };
 
+  // Tarjeta con la fuente institucional de una guía.
+  function fuenteInstitucional(id) {
+    var f = D.fuentes[D.fuenteDe[id]];
+    if (!f) return null;
+    return el("div", { class: "tarjeta fuente-inst" }, [
+      el("h3", { text: "🏛️ Fuente institucional" }),
+      el("p", { class: "fuente-inst-nombre", text: f.institucion }),
+      el("p", { text: "«" + f.titulo + "»" + (f.detalle ? " (" + f.detalle + ")." : ".") }),
+      id === "numeros" ? null : el("p", { class: "nota", text: "Las recomendaciones principales de esta guía coinciden con esta fuente oficial." }),
+      el("a", { class: "boton boton-sec", href: f.url, target: "_blank", rel: "noopener", text: "Ver la fuente oficial ↗" })
+    ]);
+  }
+
   function guias(id) {
     if (!id || (!D.guias[id] && !GUIAS_EXTRA[id])) {
-      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "📖 Guías rápidas" }), el("p", { class: "sub", text: "Qué hacer antes, durante y después. Fuente: guías de ResQ." })]));
+      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "📖 Guías rápidas" }), el("p", { class: "sub", text: "Qué hacer antes, durante y después, con la fuente oficial de cada tema (IGP, INDECI y Minedu)." })]));
       var items = Object.keys(D.guias).map(function (k) { return { k: k, g: D.guias[k] }; })
         .concat(Object.keys(GUIAS_EXTRA).map(function (k) { return { k: k, g: GUIAS_EXTRA[k] }; }));
       vista.appendChild(el("nav", { class: "mosaico" }, items.map(function (x) {
@@ -89,10 +102,11 @@
     } else {
       vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "☎️ Números de emergencia" })]));
       vista.appendChild(el("div", { class: "tarjeta" }, [
-        el("ul", { class: "numeros" }, D.numeros.map(function (x) { return el("li", null, [el("a", { href: "tel:" + x.n, text: x.n }), " " + x.quien]); })),
-        el("p", { class: "fuente", text: "Fuente: gob.pe, «Teléfonos de emergencia»." })
+        el("ul", { class: "numeros" }, D.numeros.map(function (x) { return el("li", null, [el("a", { href: "tel:" + x.n, text: x.n }), " " + x.quien]); }))
       ]));
     }
+    var fi = fuenteInstitucional(id);
+    if (fi) vista.appendChild(fi);
     if (cont) vista.appendChild(cont);
     vista.appendChild(el("a", { class: "boton boton-sec", href: "#guias", text: "← Todas las guías" }));
   }

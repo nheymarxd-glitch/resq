@@ -60,6 +60,13 @@
     return el("ul", null, items.map(function (x) { return el("li", { text: x }); }));
   }
   function titulo(t) { return el("p", { class: "titulo-resp", text: t }); }
+  // Línea con la fuente institucional del tema, con enlace al documento oficial.
+  function fuenteNodo(id) {
+    var f = D.fuentes[D.fuenteDe[id]];
+    if (!f) return el("p", { class: "fuente", text: "Fuente: guía de ResQ." });
+    return el("p", { class: "fuente" }, ["Fuente institucional: " + f.sigla + ", ",
+      el("a", { href: f.url, target: "_blank", rel: "noopener", text: "«" + f.titulo + "»" }), "."]);
+  }
 
   function chipsTemas() {
     return [
@@ -83,7 +90,7 @@
     }
     nodos.push(lista(g[fase]));
     if (fase === "antes" && g.notaAntes) nodos.push(el("p", { class: "nota", text: g.notaAntes }));
-    nodos.push(el("p", { class: "fuente", text: "Fuente: guía de ResQ." }));
+    nodos.push(fuenteNodo(id));
     var chips = ["antes", "durante", "despues"].filter(function (f) { return f !== fase; }).map(function (f) {
       return { texto: "¿Y " + NOMBRE_FASE[f].toLowerCase() + "?", accion: { tema: id, fase: f } };
     });
@@ -120,17 +127,17 @@
         return { nodos: [
           titulo("☎️ Números de emergencia en el Perú"),
           numerosNodo(),
-          el("p", { class: "fuente", text: "Fuente: gob.pe, «Teléfonos de emergencia»." })
+          fuenteNodo("numeros")
         ], chips: [{ texto: "🏠 Plan familiar", accion: { tema: "plan" } }, { texto: "🎒 Mochila", accion: { tema: "mochila" } }] };
       case "mochila":
         return { nodos: [
           titulo("🎒 Mochila de emergencia"),
           lista(D.mochila.map(function (x) { return x.icono + " " + x.item; })),
           el("p", { class: "nota", text: "Revisa cada cierto tiempo que el agua y los alimentos no estén vencidos y que las pilas funcionen." }),
-          el("p", { class: "fuente", text: "Fuente: guía de ResQ." })
+          fuenteNodo("mochila")
         ], chips: [{ texto: "Jugar «Arma tu mochila»", enlace: "#mochila" }, { texto: "🏠 Plan familiar", accion: { tema: "plan" } }] };
       case "plan":
-        return { nodos: [titulo("🏠 Plan familiar de emergencia"), lista(D.planFamiliar)],
+        return { nodos: [titulo("🏠 Plan familiar de emergencia"), lista(D.planFamiliar), fuenteNodo("plan")],
           chips: [{ texto: "🎒 Mochila", accion: { tema: "mochila" } }, { texto: "☎️ Números de emergencia", accion: { tema: "numeros" } }] };
       case "vientos":
         return { nodos: [titulo("🌬️ Vientos fuertes y tormentas"), lista(D.vientos),

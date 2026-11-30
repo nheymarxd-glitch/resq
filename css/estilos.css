@@ -39,13 +39,16 @@ h2:focus { outline: none; }
 /* Barra superior */
 .barra {
   position: sticky; top: 0; z-index: 5;
-  display: flex; align-items: center; gap: 10px;
+  /* Tres columnas: volver, logo centrado e instalar. */
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
   background: var(--guinda); color: #fff;
   padding: 10px 14px;
   padding-top: max(10px, env(safe-area-inset-top));
   box-shadow: 0 2px 6px rgba(0,0,0,.15);
 }
-.marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; flex: 1; min-width: 0; }
+.barra .volver { grid-column: 1; justify-self: start; }
+.barra .instalar { grid-column: 3; justify-self: end; }
+.marca { grid-column: 2; display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
 .marca img { border-radius: 50%; background: #fff; }
 .marca strong { display: block; font-size: 1.15rem; letter-spacing: .5px; }
 .marca small { display: block; color: var(--amarillo); font-size: .8rem; }
@@ -138,6 +141,10 @@ ul.repaso { padding-left: 18px; margin: 0; }
 ul.repaso li { margin-bottom: 10px; }
 .nota { font-size: .88rem; color: var(--gris); }
 .fuente { font-size: .8rem; color: var(--gris); font-style: italic; margin-bottom: 0; }
+.fuente-inst { border-left: 5px solid var(--guinda); }
+.fuente-inst p { margin: 0 0 6px; }
+.fuente-inst-nombre { font-weight: 700; }
+@media (max-width: 380px) { .instalar { font-size: .8rem; padding: 8px; } .marca small { font-size: .72rem; } }
 .aviso { background: #fff3cd; border-radius: 10px; padding: 10px 12px; }
 
 /* Arma tu mochila */

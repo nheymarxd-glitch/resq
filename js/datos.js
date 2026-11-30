@@ -142,6 +142,36 @@ window.RESQ_DATOS = {
     { n: "115", quien: "Defensa Civil (INDECI)" }
   ],
 
+  // Fuente institucional de cada guía (cambio 04 del portafolio). Comprobadas el 30/11/2026:
+  // las recomendaciones principales de cada guía coinciden con las de su fuente.
+  fuentes: {
+    igp: {
+      institucion: "Instituto Geofísico del Perú (IGP)", sigla: "IGP",
+      titulo: "Educando en la preparación ante terremotos y tsunamis", detalle: "Tavera, 2010, capítulo 8",
+      url: "https://hdl.handle.net/20.500.12816/1055"
+    },
+    indeci: {
+      institucion: "Instituto Nacional de Defensa Civil (INDECI)", sigla: "INDECI",
+      titulo: "Recomendaciones ante peligros: lluvias intensas", detalle: "inundaciones, deslizamientos y huaicos",
+      url: "https://portal.indeci.gob.pe/wp-content/uploads/2018/09/RECOMENDACIONES-PELIGROS-LLUVIA-INTENSA.pdf"
+    },
+    minedu: {
+      institucion: "Ministerio de Educación (Minedu)", sigla: "Minedu",
+      titulo: "Escuelas preparadas frente a incendios forestales: orientaciones para las familias",
+      detalle: "2024, con recomendaciones de INDECI",
+      url: "https://minedu.gob.pe/educacion-ambiental/pdf/2024/cartilla-forestal-familias.pdf"
+    },
+    gobpe: {
+      institucion: "Plataforma del Estado Peruano (gob.pe)", sigla: "gob.pe",
+      titulo: "Teléfonos de emergencia", detalle: "",
+      url: "https://www.gob.pe/547"
+    }
+  },
+  fuenteDe: {
+    sismos: "igp", inundaciones: "indeci", incendios: "minedu", deslizamientos: "indeci",
+    mochila: "indeci", plan: "igp", numeros: "gobpe"
+  },
+
   // Temas que no están en la web de ResQ pero sobre los que preguntan las personas (encuesta del 24/11/2026).
   vientos: [
     "Refúgiate dentro de una construcción firme y aléjate de las ventanas.",
