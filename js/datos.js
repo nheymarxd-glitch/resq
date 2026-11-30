@@ -5,7 +5,7 @@ window.RESQ_DATOS = {
   // ------------------------------------------------------------------ Guías por desastre
   guias: {
     sismos: {
-      nombre: "Sismos", icono: "🌎",
+      nombre: "Sismos",
       antes: [
         "Identifica las zonas seguras.",
         "Conoce las rutas de evacuación.",
@@ -31,7 +31,7 @@ window.RESQ_DATOS = {
       ]
     },
     inundaciones: {
-      nombre: "Inundaciones", icono: "🌊",
+      nombre: "Inundaciones",
       antes: [
         "Identifica las zonas inundables.",
         "Conoce las rutas de evacuación.",
@@ -56,7 +56,7 @@ window.RESQ_DATOS = {
       ]
     },
     incendios: {
-      nombre: "Incendios forestales", icono: "🔥",
+      nombre: "Incendios forestales",
       antes: [
         "Revisa las instalaciones eléctricas.",
         "No sobrecargues los enchufes.",
@@ -82,7 +82,7 @@ window.RESQ_DATOS = {
       ]
     },
     deslizamientos: {
-      nombre: "Deslizamientos de tierra", icono: "⛰️",
+      nombre: "Deslizamientos de tierra",
       senales: [
         "Pendientes pronunciadas.",
         "Lluvias intensas o prolongadas.",
@@ -116,14 +116,14 @@ window.RESQ_DATOS = {
   },
 
   mochila: [
-    { item: "Agua", icono: "💧" },
-    { item: "Linterna", icono: "🔦" },
-    { item: "Radio a pilas", icono: "📻" },
-    { item: "Botiquín", icono: "🩹" },
-    { item: "Pilas", icono: "🔋" },
-    { item: "Ropa", icono: "👕" },
-    { item: "Documentos importantes", icono: "📄" },
-    { item: "Alimentos no perecibles", icono: "🥫" }
+    { item: "Agua" },
+    { item: "Linterna" },
+    { item: "Radio a pilas" },
+    { item: "Botiquín" },
+    { item: "Pilas" },
+    { item: "Ropa" },
+    { item: "Documentos importantes" },
+    { item: "Alimentos no perecibles" }
   ],
 
   planFamiliar: [
@@ -286,19 +286,19 @@ window.RESQ_DATOS = {
   // ------------------------------------------------------------------ Juego: Arma tu mochila
   mochilaJuego: {
     correctos: [
-      { item: "Agua", icono: "💧" }, { item: "Linterna", icono: "🔦" }, { item: "Radio a pilas", icono: "📻" },
-      { item: "Botiquín", icono: "🩹" }, { item: "Pilas", icono: "🔋" }, { item: "Ropa", icono: "👕" },
-      { item: "Documentos importantes", icono: "📄" }, { item: "Alimentos no perecibles", icono: "🥫" }
+      { item: "Agua" }, { item: "Linterna" }, { item: "Radio a pilas" },
+      { item: "Botiquín" }, { item: "Pilas" }, { item: "Ropa" },
+      { item: "Documentos importantes" }, { item: "Alimentos no perecibles" }
     ],
     trampas: [
-      { item: "Consola de videojuegos", icono: "🎮", por: "necesita electricidad y no te ayuda a protegerte." },
-      { item: "Televisor", icono: "📺", por: "pesa mucho y necesita electricidad." },
-      { item: "Helado", icono: "🍦", por: "se malogra rápido: los alimentos deben ser no perecibles." },
-      { item: "Pelota", icono: "🏀", por: "ocupa el espacio que necesitas para lo esencial." },
-      { item: "Cuadro decorativo", icono: "🖼️", por: "no sirve en una emergencia." },
-      { item: "Maquillaje", icono: "💄", por: "no es necesario en una emergencia." },
-      { item: "Guitarra", icono: "🎸", por: "ocupa mucho espacio y pesa." },
-      { item: "Plancha de ropa", icono: "🔌", por: "necesita electricidad y no sirve en una emergencia." }
+      { item: "Consola de videojuegos", por: "necesita electricidad y no te ayuda a protegerte." },
+      { item: "Televisor", por: "pesa mucho y necesita electricidad." },
+      { item: "Helado", por: "se malogra rápido: los alimentos deben ser no perecibles." },
+      { item: "Pelota", por: "ocupa el espacio que necesitas para lo esencial." },
+      { item: "Cuadro decorativo", por: "no sirve en una emergencia." },
+      { item: "Maquillaje", por: "no es necesario en una emergencia." },
+      { item: "Guitarra", por: "ocupa mucho espacio y pesa." },
+      { item: "Plancha de ropa", por: "necesita electricidad y no sirve en una emergencia." }
     ],
     segundos: 40
   },
@@ -367,11 +367,11 @@ window.RESQ_DATOS = {
 
   // ------------------------------------------------------------------ Juego: Memoria
   memoria: [
-    { a: "🌎 Sismo", b: "Protégete lejos de las ventanas" },
-    { a: "🌊 Inundación", b: "No cruces zonas con agua" },
-    { a: "⛰️ Deslizamiento", b: "Aléjate de las quebradas" },
-    { a: "🔥 Incendio", b: "Aléjate del humo y avisa" },
-    { a: "🎒 Mochila", b: "Agua, linterna y botiquín" },
-    { a: "🏠 Plan familiar", b: "Salidas y punto de reunión" }
+    { a: "Sismo", b: "Protégete lejos de las ventanas" },
+    { a: "Inundación", b: "No cruces zonas con agua" },
+    { a: "Deslizamiento", b: "Aléjate de las quebradas" },
+    { a: "Incendio", b: "Aléjate del humo y avisa" },
+    { a: "Mochila", b: "Agua, linterna y botiquín" },
+    { a: "Plan familiar", b: "Salidas y punto de reunión" }
   ]
 };

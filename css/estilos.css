@@ -105,7 +105,6 @@ a.boton-web { display: flex; flex-direction: column; align-items: center; text-d
 .tile:nth-child(3n+2) { border-bottom-color: var(--amarillo); }
 .tile:nth-child(3n) { border-bottom-color: var(--guinda); }
 .tile:hover { transform: translateY(-2px); }
-.tile-icono { font-size: 2rem; line-height: 1; margin-bottom: 6px; }
 .tile-titulo { font-weight: 700; }
 .tile-sub { font-size: .82rem; color: var(--gris); }
 .telefonos { background: #fff; border-radius: var(--radio); padding: 12px 14px; font-size: .92rem; }
@@ -153,7 +152,6 @@ ul.repaso li { margin-bottom: 10px; }
   font: inherit; cursor: pointer; background: #fff; border: 2px solid var(--borde); border-radius: 12px;
   padding: 10px 8px; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--texto);
 }
-.item .icono { font-size: 1.7rem; line-height: 1; }
 .item.elegido { background: #fff8d6; border-color: var(--amarillo); box-shadow: inset 0 0 0 2px var(--amarillo); }
 
 /* ¿Antes, durante o después? */

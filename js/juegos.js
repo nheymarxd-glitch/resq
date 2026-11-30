@@ -66,7 +66,7 @@
 
     function elegir() {
       limpiar(cont);
-      cont.appendChild(cabecera("🧠 Quiz ResQ", "Responde situaciones reales. Después de cada respuesta verás por qué es la correcta."));
+      cont.appendChild(cabecera("Quiz ResQ", "Responde situaciones reales. Después de cada respuesta verás por qué es la correcta."));
       cont.appendChild(el("div", { class: "tarjeta" }, [
         el("button", { class: "boton", type: "button", text: "Jugar con todos los temas", onclick: function () { empezar("todos"); } }),
         estadisticasQuiz()
@@ -154,7 +154,7 @@
 
     function inicio() {
       limpiar(cont);
-      cont.appendChild(cabecera("🎒 Arma tu mochila", "Tienes " + M.segundos + " segundos para elegir lo que sí va en la mochila de emergencia. Toca un objeto para meterlo o sacarlo. ¡Cuidado con las trampas!"));
+      cont.appendChild(cabecera("Arma tu mochila", "Tienes " + M.segundos + " segundos para elegir lo que sí va en la mochila de emergencia. Toca un objeto para meterlo o sacarlo. ¡Cuidado con las trampas!"));
       cont.appendChild(el("div", { class: "tarjeta" }, [el("button", { class: "boton", type: "button", text: "Empezar", onclick: jugar })]));
       enfocar(cont);
     }
@@ -162,8 +162,8 @@
     function jugar() {
       limpiar(cont);
       var items = U.mezclar(
-        M.correctos.map(function (x) { return { item: x.item, icono: x.icono, ok: true }; })
-          .concat(M.trampas.map(function (x) { return { item: x.item, icono: x.icono, ok: false, por: x.por }; }))
+        M.correctos.map(function (x) { return { item: x.item, ok: true }; })
+          .concat(M.trampas.map(function (x) { return { item: x.item, ok: false, por: x.por }; }))
       );
       var elegidos = {}, restante = M.segundos, terminado = false;
       var reloj = el("span", { class: "reloj", text: restante + " s" });
@@ -182,7 +182,7 @@
             var n = Object.keys(elegidos).filter(function (x) { return elegidos[x]; }).length;
             contador.textContent = n + " en la mochila";
           }
-        }, [el("span", { class: "icono", text: it.icono }), el("span", { text: it.item })]);
+        }, [el("span", { text: it.item })]);
         grilla.appendChild(b);
       });
 
@@ -204,8 +204,8 @@
           puntaje: puntos + " puntos",
           detalle: buenos + " de " + M.correctos.length + " objetos correctos · " + malos.length + (malos.length === 1 ? " trampa" : " trampas"),
           mensaje: perfecto ? "Tu mochila tiene todo lo necesario." : "Revisa lo que faltó y lo que no debía ir.",
-          repaso: malos.map(function (it) { return { t: it.icono + " " + it.item + ": no va", e: "No va en la mochila porque " + it.por }; })
-            .concat(faltan.map(function (it) { return { t: it.icono + " Te faltó: " + it.item, e: "Es parte de la mochila de emergencia." }; })),
+          repaso: malos.map(function (it) { return { t: it.item + ": no va", e: "No va en la mochila porque " + it.por }; })
+            .concat(faltan.map(function (it) { return { t: "Te faltó: " + it.item, e: "Es parte de la mochila de emergencia." }; })),
           otraVez: jugar
         });
       }
@@ -217,7 +217,7 @@
         if (restante <= 0) cerrar();
       }, 1000);
 
-      cont.appendChild(cabecera("🎒 Arma tu mochila", null));
+      cont.appendChild(cabecera("Arma tu mochila", null));
       cont.appendChild(el("div", { class: "tarjeta" }, [
         el("div", { class: "meta" }, [contador, reloj]),
         el("div", { class: "barra-progreso tiempo" }, [barra]),
@@ -235,7 +235,7 @@
 
     function inicio() {
       limpiar(cont);
-      cont.appendChild(cabecera("⏱️ ¿Antes, durante o después?", "Lee cada acción y decide en qué momento se hace."));
+      cont.appendChild(cabecera("¿Antes, durante o después?", "Lee cada acción y decide en qué momento se hace."));
       var t = el("div", { class: "tarjeta" });
       Object.keys(OPCIONES).forEach(function (k) {
         t.appendChild(el("button", { class: k === "todos" ? "boton" : "boton-tema", type: "button", text: OPCIONES[k], onclick: function () { jugar(k); } }));
@@ -282,7 +282,7 @@
         cont.appendChild(el("div", { class: "tarjeta" }, [
           el("div", { class: "meta" }, [el("span", { text: "Tarjeta " + (i + 1) + " de " + ronda.length }), marcador]),
           el("div", { class: "barra-progreso" }, [el("div", { style: "width:" + porcentaje(i, ronda.length) + "%" })]),
-          el("span", { class: "etiqueta", text: D.guias[c.t].icono + " " + D.guias[c.t].nombre }),
+          el("span", { class: "etiqueta", text: D.guias[c.t].nombre }),
           el("h2", { class: "carta-fase", text: c.x }),
           el("p", { class: "centro", text: "¿Cuándo se hace?" }),
           botones, retro, sig
@@ -315,7 +315,7 @@
 
     function inicio() {
       limpiar(cont);
-      cont.appendChild(cabecera("✅ Verdadero o falso", "Tienes " + SEG + " segundos. Cada acierto suma 10 puntos y, desde 3 seguidos, ganas 5 más por respuesta."));
+      cont.appendChild(cabecera("Verdadero o falso", "Tienes " + SEG + " segundos. Cada acierto suma 10 puntos y, desde 3 seguidos, ganas 5 más por respuesta."));
       cont.appendChild(el("div", { class: "tarjeta" }, [el("button", { class: "boton", type: "button", text: "Empezar", onclick: jugar })]));
       enfocar(cont);
     }
@@ -377,7 +377,7 @@
       }, 1000);
 
       mostrar();
-      cont.appendChild(cabecera("✅ Verdadero o falso", null));
+      cont.appendChild(cabecera("Verdadero o falso", null));
       cont.appendChild(el("div", { class: "tarjeta" }, [
         el("div", { class: "meta" }, [marcador, reloj]),
         el("div", { class: "barra-progreso tiempo" }, [barra]),
@@ -456,7 +456,7 @@
         });
       }
 
-      cont.appendChild(cabecera("🃏 Memoria ResQ", "Encuentra las parejas: cada tema va con lo que hay que hacer."));
+      cont.appendChild(cabecera("Memoria ResQ", "Encuentra las parejas: cada tema va con lo que hay que hacer."));
       cont.appendChild(el("div", { class: "tarjeta" }, [
         el("div", { class: "meta" }, [info, el("span", { text: D.memoria.length + " parejas" })]),
         grilla

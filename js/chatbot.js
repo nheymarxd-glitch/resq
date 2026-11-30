@@ -70,19 +70,19 @@
 
   function chipsTemas() {
     return [
-      { texto: "🌎 Sismos", accion: { tema: "sismos" } },
-      { texto: "🌊 Inundaciones", accion: { tema: "inundaciones" } },
-      { texto: "🔥 Incendios", accion: { tema: "incendios" } },
-      { texto: "⛰️ Deslizamientos", accion: { tema: "deslizamientos" } },
-      { texto: "🎒 Mochila", accion: { tema: "mochila" } },
-      { texto: "🏠 Plan familiar", accion: { tema: "plan" } },
-      { texto: "☎️ Números de emergencia", accion: { tema: "numeros" } }
+      { texto: "Sismos", accion: { tema: "sismos" } },
+      { texto: "Inundaciones", accion: { tema: "inundaciones" } },
+      { texto: "Incendios", accion: { tema: "incendios" } },
+      { texto: "Deslizamientos", accion: { tema: "deslizamientos" } },
+      { texto: "Mochila", accion: { tema: "mochila" } },
+      { texto: "Plan familiar", accion: { tema: "plan" } },
+      { texto: "Números de emergencia", accion: { tema: "numeros" } }
     ];
   }
 
   function respuestaDesastre(id, fase) {
     var g = D.guias[id];
-    var nodos = [titulo(g.icono + " " + g.nombre + " · " + NOMBRE_FASE[fase])];
+    var nodos = [titulo(g.nombre + " · " + NOMBRE_FASE[fase])];
     if (id === "deslizamientos" && fase === "antes") {
       nodos.push(el("p", { text: "Señales de alerta:" }));
       nodos.push(lista(g.senales));
@@ -114,36 +114,36 @@
     switch (id) {
       case "urgente":
         return { nodos: [
-          titulo("🚨 Si estás en peligro ahora, llama de inmediato:"),
+          titulo("Si estás en peligro ahora, llama de inmediato:"),
           numerosNodo(),
           el("p", { text: "Mantén la calma, aléjate del peligro si puedes y sigue las indicaciones de los rescatistas." })
         ], chips: [] };
       case "medico":
         return { nodos: [
-          titulo("🩺 No puedo dar indicaciones médicas."),
+          titulo("No puedo dar indicaciones médicas."),
           el("p", { text: "Si alguien está herido, llama al 106 (SAMU) o al 116 (Bomberos) y sigue sus indicaciones." })
-        ], chips: [{ texto: "☎️ Números de emergencia", accion: { tema: "numeros" } }] };
+        ], chips: [{ texto: "Números de emergencia", accion: { tema: "numeros" } }] };
       case "numeros":
         return { nodos: [
-          titulo("☎️ Números de emergencia en el Perú"),
+          titulo("Números de emergencia en el Perú"),
           numerosNodo(),
           fuenteNodo("numeros")
-        ], chips: [{ texto: "🏠 Plan familiar", accion: { tema: "plan" } }, { texto: "🎒 Mochila", accion: { tema: "mochila" } }] };
+        ], chips: [{ texto: "Plan familiar", accion: { tema: "plan" } }, { texto: "Mochila", accion: { tema: "mochila" } }] };
       case "mochila":
         return { nodos: [
-          titulo("🎒 Mochila de emergencia"),
-          lista(D.mochila.map(function (x) { return x.icono + " " + x.item; })),
+          titulo("Mochila de emergencia"),
+          lista(D.mochila.map(function (x) { return x.item; })),
           el("p", { class: "nota", text: "Revisa cada cierto tiempo que el agua y los alimentos no estén vencidos y que las pilas funcionen." }),
           fuenteNodo("mochila")
-        ], chips: [{ texto: "Jugar «Arma tu mochila»", enlace: "#mochila" }, { texto: "🏠 Plan familiar", accion: { tema: "plan" } }] };
+        ], chips: [{ texto: "Jugar «Arma tu mochila»", enlace: "#mochila" }, { texto: "Plan familiar", accion: { tema: "plan" } }] };
       case "plan":
-        return { nodos: [titulo("🏠 Plan familiar de emergencia"), lista(D.planFamiliar), fuenteNodo("plan")],
-          chips: [{ texto: "🎒 Mochila", accion: { tema: "mochila" } }, { texto: "☎️ Números de emergencia", accion: { tema: "numeros" } }] };
+        return { nodos: [titulo("Plan familiar de emergencia"), lista(D.planFamiliar), fuenteNodo("plan")],
+          chips: [{ texto: "Mochila", accion: { tema: "mochila" } }, { texto: "Números de emergencia", accion: { tema: "numeros" } }] };
       case "vientos":
-        return { nodos: [titulo("🌬️ Vientos fuertes y tormentas"), lista(D.vientos),
+        return { nodos: [titulo("Vientos fuertes y tormentas"), lista(D.vientos),
           el("p", { class: "fuente", text: "Recomendación general: este tema no está en la web de ResQ." })], chips: chipsTemas().slice(0, 4) };
       case "tsunami":
-        return { nodos: [titulo("🌊 Tsunamis"), lista(D.tsunami)], chips: [{ texto: "🌎 Sismos", accion: { tema: "sismos" } }] };
+        return { nodos: [titulo("Tsunamis"), lista(D.tsunami)], chips: [{ texto: "Sismos", accion: { tema: "sismos" } }] };
       case "saludo":
         return { nodos: [el("p", { text: "¡Hola! Soy ResQ, tu asistente para prepararte ante desastres naturales. ¿Sobre qué quieres saber? Puedes escribir tu pregunta o elegir un tema." })], chips: chipsTemas() };
       case "gracias":
@@ -179,7 +179,7 @@
     if (encontrados.indexOf("medico") >= 0) resps.push(especial("medico"));
 
     function chipsDe(lista) {
-      return lista.map(function (d) { return { texto: D.guias[d].icono + " " + D.guias[d].nombre, accion: { tema: d, fase: fase || "durante" } }; });
+      return lista.map(function (d) { return { texto: D.guias[d].nombre, accion: { tema: d, fase: fase || "durante" } }; });
     }
 
     if (encontrados.indexOf("numeros") >= 0) {
@@ -335,7 +335,7 @@
     form.addEventListener("submit", function (e) { e.preventDefault(); enviarTexto(entrada.value); });
 
     cont.appendChild(el("div", { class: "cabecera-juego" }, [
-      el("h2", { text: "💬 Chatbot ResQ" }),
+      el("h2", { text: "Chatbot ResQ" }),
       el("p", { class: "sub", text: "Pregunta qué hacer antes, durante o después de un desastre natural." })
     ]));
     cont.appendChild(el("div", { class: "tarjeta chat" }, [mensajes, form, modo]));

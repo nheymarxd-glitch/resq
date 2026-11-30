@@ -8,7 +8,7 @@
 
   function limpiar() { while (vista.firstChild) vista.removeChild(vista.firstChild); }
   function telefonos() {
-    return el("p", { class: "telefonos" }, [el("strong", { text: "☎️ Emergencias: " })].concat(
+    return el("p", { class: "telefonos" }, [el("strong", { text: "Emergencias: " })].concat(
       D.numeros.map(function (x, i) {
         return el("span", null, [i ? " · " : "", el("a", { href: "tel:" + x.n, text: x.n }), " " + x.quien.replace(/ \(.*\)/, "")]);
       })
@@ -17,14 +17,14 @@
 
   // ------------------------------------------------------------------ Inicio
   var TILES = [
-    { h: "#quiz", i: "🧠", t: "Quiz", s: "Responde situaciones reales" },
-    { h: "#mochila", i: "🎒", t: "Arma tu mochila", s: "Contra el reloj" },
-    { h: "#fases", i: "⏱️", t: "¿Antes, durante o después?", s: "Decide cuándo se hace" },
-    { h: "#vf", i: "✅", t: "Verdadero o falso", s: "60 segundos" },
-    { h: "#memoria", i: "🃏", t: "Memoria", s: "Encuentra las parejas" },
-    { h: "#chat", i: "💬", t: "Chatbot ResQ", s: "Pregunta qué hacer" },
-    { h: "#guias", i: "📖", t: "Guías rápidas", s: "Antes, durante y después" },
-    { h: "#progreso", i: "🏆", t: "Mi progreso", s: "Tus puntajes" }
+    { h: "#quiz", t: "Quiz", s: "Responde situaciones reales" },
+    { h: "#mochila", t: "Arma tu mochila", s: "Contra el reloj" },
+    { h: "#fases", t: "¿Antes, durante o después?", s: "Decide cuándo se hace" },
+    { h: "#vf", t: "Verdadero o falso", s: "60 segundos" },
+    { h: "#memoria", t: "Memoria", s: "Encuentra las parejas" },
+    { h: "#chat", t: "Chatbot ResQ", s: "Pregunta qué hacer" },
+    { h: "#guias", t: "Guías rápidas", s: "Antes, durante y después" },
+    { h: "#progreso", t: "Mi progreso", s: "Tus puntajes" }
   ];
 
   function inicio() {
@@ -35,21 +35,21 @@
     ]));
     if (C.WEB_RESQ_URL) {
       vista.appendChild(el("a", { class: "boton boton-web", href: C.WEB_RESQ_URL, target: "_blank", rel: "noopener" }, [
-        el("span", { text: "🌐 Infórmate más" }),
+        el("span", { text: "Infórmate más" }),
         el("small", { class: "boton-web-sub", text: "Guías completas en la página web de ResQ" })
       ]));
     }
     vista.appendChild(el("nav", { class: "mosaico", "aria-label": "Secciones de la app" }, TILES.map(function (t) {
-      return el("a", { class: "tile", href: t.h }, [el("span", { class: "tile-icono", "aria-hidden": "true", text: t.i }), el("span", { class: "tile-titulo", text: t.t }), el("span", { class: "tile-sub", text: t.s })]);
+      return el("a", { class: "tile", href: t.h }, [el("span", { class: "tile-titulo", text: t.t }), el("span", { class: "tile-sub", text: t.s })]);
     })));
     vista.appendChild(telefonos());
   }
 
   // ------------------------------------------------------------------ Guías
   var GUIAS_EXTRA = {
-    mochila: { nombre: "Mochila de emergencia", icono: "🎒" },
-    plan: { nombre: "Plan familiar", icono: "🏠" },
-    numeros: { nombre: "Números de emergencia", icono: "☎️" }
+    mochila: { nombre: "Mochila de emergencia" },
+    plan: { nombre: "Plan familiar" },
+    numeros: { nombre: "Números de emergencia" }
   };
 
   // Tarjeta con la fuente institucional de una guía.
@@ -57,30 +57,30 @@
     var f = D.fuentes[D.fuenteDe[id]];
     if (!f) return null;
     return el("div", { class: "tarjeta fuente-inst" }, [
-      el("h3", { text: "🏛️ Fuente institucional" }),
+      el("h3", { text: "Fuente institucional" }),
       el("p", { class: "fuente-inst-nombre", text: f.institucion }),
       el("p", { text: "«" + f.titulo + "»" + (f.detalle ? " (" + f.detalle + ")." : ".") }),
       id === "numeros" ? null : el("p", { class: "nota", text: "Las recomendaciones principales de esta guía coinciden con esta fuente oficial." }),
-      el("a", { class: "boton boton-sec", href: f.url, target: "_blank", rel: "noopener", text: "Ver la fuente oficial ↗" })
+      el("a", { class: "boton boton-sec", href: f.url, target: "_blank", rel: "noopener", text: "Ver la fuente oficial" })
     ]);
   }
 
   function guias(id) {
     if (!id || (!D.guias[id] && !GUIAS_EXTRA[id])) {
-      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "📖 Guías rápidas" }), el("p", { class: "sub", text: "Qué hacer antes, durante y después, con la fuente oficial de cada tema (IGP, INDECI y Minedu)." })]));
+      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "Guías rápidas" }), el("p", { class: "sub", text: "Qué hacer antes, durante y después, con la fuente oficial de cada tema (IGP, INDECI y Minedu)." })]));
       var items = Object.keys(D.guias).map(function (k) { return { k: k, g: D.guias[k] }; })
         .concat(Object.keys(GUIAS_EXTRA).map(function (k) { return { k: k, g: GUIAS_EXTRA[k] }; }));
       vista.appendChild(el("nav", { class: "mosaico" }, items.map(function (x) {
-        return el("a", { class: "tile", href: "#guias/" + x.k }, [el("span", { class: "tile-icono", "aria-hidden": "true", text: x.g.icono }), el("span", { class: "tile-titulo", text: x.g.nombre })]);
+        return el("a", { class: "tile", href: "#guias/" + x.k }, [el("span", { class: "tile-titulo", text: x.g.nombre })]);
       })));
-      if (C.WEB_RESQ_URL) vista.appendChild(el("a", { class: "boton boton-web", href: C.WEB_RESQ_URL, target: "_blank", rel: "noopener", text: "🌐 Ver la web completa de ResQ" }));
+      if (C.WEB_RESQ_URL) vista.appendChild(el("a", { class: "boton boton-web", href: C.WEB_RESQ_URL, target: "_blank", rel: "noopener", text: "Ver la web completa de ResQ" }));
       return;
     }
     function lista(xs) { return el("ul", null, xs.map(function (x) { return el("li", { text: x }); })); }
     var cont;
     if (D.guias[id]) {
       var g = D.guias[id];
-      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: g.icono + " " + g.nombre })]));
+      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: g.nombre })]));
       if (g.senales) vista.appendChild(el("div", { class: "tarjeta fase-antes" }, [el("h3", { text: "Señales de alerta" }), lista(g.senales)]));
       [["antes", "Antes: prepárate"], ["durante", "Durante: protégete"], ["despues", "Después: actúa con precaución"]].forEach(function (f) {
         var t = el("div", { class: "tarjeta fase-" + f[0] }, [el("h3", { text: f[1] }), lista(g[f[0]])]);
@@ -92,15 +92,15 @@
         el("a", { class: "boton boton-sec", href: "#chat", text: "Preguntar al chatbot" })
       ]);
     } else if (id === "mochila") {
-      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "🎒 Mochila de emergencia" })]));
-      vista.appendChild(el("div", { class: "tarjeta" }, [lista(D.mochila.map(function (x) { return x.icono + " " + x.item; })),
+      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "Mochila de emergencia" })]));
+      vista.appendChild(el("div", { class: "tarjeta" }, [lista(D.mochila.map(function (x) { return x.item; })),
         el("p", { class: "nota", text: "Revisa cada cierto tiempo que el agua y los alimentos no estén vencidos y que las pilas funcionen." })]));
       cont = el("div", { class: "tarjeta" }, [el("a", { class: "boton", href: "#mochila", text: "Jugar «Arma tu mochila»" })]);
     } else if (id === "plan") {
-      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "🏠 Plan familiar de emergencia" })]));
+      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "Plan familiar de emergencia" })]));
       vista.appendChild(el("div", { class: "tarjeta" }, [lista(D.planFamiliar)]));
     } else {
-      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "☎️ Números de emergencia" })]));
+      vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "Números de emergencia" })]));
       vista.appendChild(el("div", { class: "tarjeta" }, [
         el("ul", { class: "numeros" }, D.numeros.map(function (x) { return el("li", null, [el("a", { href: "tel:" + x.n, text: x.n }), " " + x.quien]); }))
       ]));
@@ -108,11 +108,11 @@
     var fi = fuenteInstitucional(id);
     if (fi) vista.appendChild(fi);
     if (cont) vista.appendChild(cont);
-    vista.appendChild(el("a", { class: "boton boton-sec", href: "#guias", text: "← Todas las guías" }));
+    vista.appendChild(el("a", { class: "boton boton-sec", href: "#guias", text: "Volver a todas las guías" }));
   }
 
   // ------------------------------------------------------------------ Progreso
-  var NOMBRES = { quiz: "🧠 Quiz", mochila: "🎒 Arma tu mochila", fases: "⏱️ ¿Antes, durante o después?", vf: "✅ Verdadero o falso", memoria: "🃏 Memoria" };
+  var NOMBRES = { quiz: "Quiz", mochila: "Arma tu mochila", fases: "¿Antes, durante o después?", vf: "Verdadero o falso", memoria: "Memoria" };
 
   function resumenTexto(p) {
     var meta = C.META_QUIZ || 70;
@@ -134,7 +134,7 @@
 
   function progreso() {
     var p = U.partidas();
-    vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "🏆 Mi progreso" }), el("p", { class: "sub", text: "Se guarda solo en este dispositivo." })]));
+    vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "Mi progreso" }), el("p", { class: "sub", text: "Se guarda solo en este dispositivo." })]));
     if (!U.Almacen.persistente) vista.appendChild(el("p", { class: "aviso", text: "Este navegador no permite guardar datos: el progreso se borra al cerrar la app." }));
     if (!p.length) {
       vista.appendChild(el("div", { class: "tarjeta" }, [el("p", { text: "Todavía no jugaste ninguna partida." }), el("a", { class: "boton", href: "#inicio", text: "Ir a los juegos" })]));
