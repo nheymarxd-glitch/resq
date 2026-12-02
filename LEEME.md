@@ -83,3 +83,22 @@ Si varias personas juegan en el mismo celular, el resumen las junta.
 
 Abrir `index.html` con doble clic funciona en la mayoría de navegadores, pero el modo sin conexión solo se activa cuando la app
 está publicada (o servida en `localhost`).
+
+## ResQ Pro, cuentas y ubicación (prototipo)
+
+La app tiene un plan **ResQ Pro (US$ 3)**, con cuentas de usuario. Es un **prototipo sin servidor**:
+
+- **Cuentas.** Se crean y se guardan solo en el dispositivo (`js/cuentas.js`). La contraseña no se guarda: se guarda un hash
+  (PBKDF2 con sal). Una cuenta creada en un celular no existe en otro.
+- **Verificación.** El código de 6 dígitos se muestra en pantalla (modo de demostración), porque no hay servidor de correo.
+  Vale 10 minutos y admite 5 intentos.
+- **Pago.** El botón «Activar Pro de prueba» activa el plan sin cobrar. Para cobrar de verdad hace falta una pasarela de pago.
+- **Qué incluye Pro.**
+  - Mi ubicación (`js/ubicacion.js`): coordenadas del dispositivo, mensaje para pedir ayuda, puntos guardados y enlace al visor
+    SIGRID del CENEPRED. La ubicación no sale del dispositivo.
+  - Indicaciones ampliadas en cada guía (`guiasPro` en `js/datos.js`).
+  - Quiz Pro con 12 preguntas más (`quizPro` en `js/datos.js`).
+- **Contenido.** Todo sale de los documentos del IGP, INDECI y Minedu que ya cita cada guía.
+
+Para cuentas y cobro reales hay que reemplazar `js/cuentas.js` por llamadas a un servidor (correo de verificación y pasarela de
+pago), que debe crear un adulto responsable.

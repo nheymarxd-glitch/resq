@@ -1,10 +1,10 @@
 // Permite usar la app sin conexión. Primero intenta la red (así siempre ves la versión nueva) y,
 // si no hay internet, usa la copia guardada. El chatbot con IA (opción 2) necesita internet;
 // sin conexión responde la opción 1.
-var CACHE = "resq-v1";
+var CACHE = "resq-v2";
 var ARCHIVOS = [
   "./", "./index.html", "./css/estilos.css",
-  "./js/config.js", "./js/datos.js", "./js/utiles.js", "./js/chatbot.js", "./js/juegos.js", "./js/app.js",
+  "./js/config.js", "./js/datos.js", "./js/utiles.js", "./js/cuentas.js", "./js/ubicacion.js", "./js/chatbot.js", "./js/juegos.js", "./js/app.js",
   "./manifest.webmanifest", "./img/logo.png", "./img/icono-192.png", "./img/icono-512.png", "./img/icono-maskable-512.png"
 ];
 

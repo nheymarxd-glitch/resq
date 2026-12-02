@@ -167,6 +167,155 @@ window.RESQ_DATOS = {
       url: "https://www.gob.pe/547"
     }
   },
+  // ------------------------------------------------------------------ ResQ Pro (prototipo, ver LEEME.md)
+  // Todo el contenido sale de los mismos documentos oficiales de «fuentes»: IGP (sismos), INDECI (lluvias, inundaciones y
+  // deslizamientos) y Minedu (incendios forestales).
+  pro: {
+    precio: "US$ 3",
+    visorRiesgo: { nombre: "SIGRID, visor de mapas del CENEPRED", url: "https://sigrid.cenepred.gob.pe/sigridv3/" }
+  },
+
+  guiasPro: {
+    sismos: {
+      antes: [
+        "Identifica en cada habitación los lugares más seguros (muros principales, interior de los baños, mesas resistentes y arcos de puertas) y los más peligrosos (ventanas, libreros, espejos grandes, vitrinas y objetos que cuelgan).",
+        "Aleja las camas de las ventanas, de las lámparas colgantes, de los espejos grandes y de los estantes pesados. Retira los objetos pesados de los estantes altos y fija a la pared los espejos y los cuadros.",
+        "Deja una linterna y unos zapatos cerca de la cama para protegerte los pies de los vidrios rotos.",
+        "Aprende dónde cerrar el gas, el agua y la electricidad, y deja en un lugar visible los teléfonos de bomberos, policía y hospitales."
+      ],
+      durante: [
+        "Busca refugio bajo un escritorio o una mesa pesada. Si no tienes uno, ve a una esquina interior o a una puerta, lejos de las ventanas y los vidrios, y protégete la cabeza y la cara.",
+        "Si se apagan las luces, usa una linterna de baterías. No uses velas, fósforos ni encendedores: si hay una fuga de gas, puede ocurrir una explosión.",
+        "No uses los ascensores. Al aire libre, aléjate de los edificios y de los cables eléctricos y espera en un parque o en el centro de la calle hasta que pase el temblor.",
+        "Si estás cocinando, apaga la cocina y busca refugio apenas sientas el temblor."
+      ],
+      despues: [
+        "Revisa si hay heridos, pero no muevas bruscamente a las personas lesionadas o inconscientes, salvo que estén en peligro por cables eléctricos o paredes por caer.",
+        "Si hueles gas: abre las ventanas, cierra la válvula principal, no enciendas ni apagues luces ni aparatos y sal al aire libre. Si hubo un corto circuito, apaga el interruptor principal; si se dañó una tubería de agua, cierra la toma principal.",
+        "No vuelvas a entrar a una vivienda dañada hasta que se determine que no hay peligro y aléjate de las zonas afectadas para no dificultar el rescate.",
+        "Reúnete con tu familia en el punto acordado. Si debes dejar la casa, coloca una nota en el lugar acordado y lleva tus documentos, los artículos de emergencia y las medicinas."
+      ]
+    },
+    inundaciones: {
+      antes: [
+        "Identifica, junto con la Oficina de Defensa Civil, las rutas de evacuación hacia una zona alta, segura y alejada del cauce del río o de la quebrada.",
+        "Protege y refuerza el techo de tu vivienda, revisa el tejado y la bajada de agua, y elimina lo que obstruya el paso del agua por el drenaje.",
+        "Organízate con tus vecinos para vigilar de forma permanente el caudal del río y de las quebradas, y acuerden una alerta temprana con silbatos, campanas, alarmas, sirenas o altoparlantes.",
+        "Ten a la mano una mochila de emergencia con agua, alimentos no perecibles, abrigo, linterna, radio a pilas y botiquín."
+      ],
+      durante: [
+        "Aléjate de los cables de energía eléctrica y de las torres de alta tensión.",
+        "Evita cruzar a pie los ríos que hayan aumentado su caudal.",
+        "Mantente atento a las recomendaciones de la Oficina de Defensa Civil de tu localidad."
+      ],
+      despues: [
+        "No regreses a la zona inundada hasta que las autoridades locales de Defensa Civil lo indiquen."
+      ]
+    },
+    deslizamientos: {
+      antes: [
+        "Ubica, junto con la Oficina de Defensa Civil, las zonas seguras alejadas de los ríos, las quebradas y las laderas inestables, porque pueden presentarse deslizamientos y huaycos.",
+        "Identifica las rutas de evacuación que te lleven a una zona alta, segura y alejada del cauce del río o de la quebrada.",
+        "Organízate con tus vecinos para vigilar el caudal del río y de las quebradas durante las lluvias intensas y acuerden una alerta temprana (silbatos, campanas, alarmas o altoparlantes).",
+        "Practica simulacros de evacuación ante huaicos e inundaciones."
+      ],
+      durante: [
+        "Aléjate de los cables de energía eléctrica y de las torres de alta tensión.",
+        "Mantente atento a las recomendaciones de la Oficina de Defensa Civil de tu localidad."
+      ]
+    },
+    incendios: {
+      antes: [
+        "No arrojes basura, materiales inflamables ni objetos encendidos (colillas, fósforos o papeles) al campo, a las carreteras ni a los caminos.",
+        "Evita quemar basura o encender fuego al aire libre, sobre todo cerca de pastizales, terrenos con vegetación o bosques, y más aún en épocas de sequía.",
+        "Si debes hacer una fogata, hazla lejos de los árboles, del pasto y de otros materiales combustibles; delimita el fuego con arena o piedras y ten a mano arena, tierra o agua. Apágala por completo antes de irte.",
+        "Si ves a personas que hacen actividades peligrosas o un incendio que empieza, avisa de inmediato a los Bomberos (116), a Defensa Civil o a la Policía (105). No supongas que alguien ya lo reportó."
+      ],
+      durante: [
+        "Mantén la calma y evacúa a un área libre y segura, en dirección opuesta al humo. No intentes apagar el fuego por tu cuenta si no conoces los procedimientos.",
+        "Protégete la nariz y la boca con una mascarilla o con un trapo húmedo. No intentes cruzar las llamas ni camines por superficies calientes.",
+        "Presta atención al comportamiento del fuego y del viento: el fuego puede cambiar rápido de dirección. Respeta las indicaciones de los bomberos.",
+        "Si vas en un vehículo y cruzas un sector con humo, reduce la velocidad o detente, mantén las luces encendidas y no continúes si el humo es denso.",
+        "Si no pudiste evacuar y el incendio está cerca, llama a los Bomberos (116), a la Policía (105) o a Defensa Civil, indica tu ubicación y explica las condiciones del incendio."
+      ]
+    }
+  },
+
+  quizPro: [
+    { tema: "sismos", q: "Estás preparando tu casa para un sismo. ¿Cuál de estos lugares es el más peligroso para dormir o quedarte?",
+      o: ["Junto a ventanas, espejos grandes, libreros o vitrinas",
+          "Debajo de una mesa resistente",
+          "En una esquina interior de la habitación",
+          "Cerca de un muro principal"],
+      e: "Según el IGP, los lugares de mayor peligro de la vivienda son las ventanas, los libreros, los espejos grandes, las vitrinas y los objetos que cuelgan." },
+    { tema: "sismos", q: "Durante un sismo se apagan las luces. ¿Qué usas para iluminar?",
+      o: ["Una linterna de baterías",
+          "Una vela",
+          "Fósforos",
+          "Un encendedor"],
+      e: "El IGP indica usar linterna y no velas, fósforos ni encendedores, porque una fuga de gas podría causar una explosión." },
+    { tema: "sismos", q: "Estás en la calle cuando empieza un sismo fuerte. ¿Qué haces?",
+      o: ["Te alejas de los edificios y de los cables eléctricos y esperas en un parque o en el centro de la calle",
+          "Te quedas junto a las paredes exteriores de un edificio",
+          "Te paras frente a la puerta de salida de un edificio",
+          "Te metes debajo de un cable eléctrico para cubrirte"],
+      e: "Según el IGP, los lugares más peligrosos son frente a las puertas de salida y junto a las paredes exteriores de los edificios, por los objetos que caen." },
+    { tema: "sismos", q: "Después de un sismo hueles gas en tu casa. ¿Qué haces?",
+      o: ["Abres las ventanas, cierras la válvula principal, no enciendes ni apagas luces y sales al aire libre",
+          "Enciendes la luz para buscar la fuga",
+          "Enciendes un fósforo para ver de dónde sale",
+          "Te quedas dentro y esperas a que se pase el olor"],
+      e: "El IGP indica abrir las ventanas, cerrar la válvula principal del gas, no encender ni apagar artefactos ni luces y salir al aire libre." },
+    { tema: "sismos", q: "Después del sismo ves a una persona herida. ¿Qué haces primero?",
+      o: ["Compruebas si necesita ayuda y no la mueves bruscamente, salvo que esté en peligro por cables eléctricos o paredes por caer",
+          "La levantas rápido y la sacas corriendo",
+          "La dejas sola y sigues de largo",
+          "Le das de beber para que se recupere"],
+      e: "El IGP advierte que las lesiones internas no siempre se ven y que mover bruscamente a un herido puede ponerlo en peligro; solo se lo mueve si corre un riesgo grave." },
+    { tema: "inundaciones", q: "Se acerca la temporada de lluvias intensas. ¿Qué haces con el techo y el drenaje de tu casa?",
+      o: ["Proteges y refuerzas el techo, revisas el tejado y la bajada de agua, y quitas lo que obstruya el drenaje",
+          "Tapas las canaletas para que no entre basura",
+          "Dejas la basura acumulada junto al desagüe",
+          "No haces nada hasta que llueva"],
+      e: "INDECI recomienda proteger y reforzar el techo, revisar el tejado y la bajada de agua y eliminar toda acumulación que obstruya el drenaje." },
+    { tema: "inundaciones", q: "¿Qué rutas de evacuación conviene identificar ante lluvias intensas?",
+      o: ["Las que llevan a una zona alta, segura y alejada del cauce del río o de la quebrada",
+          "Las que bajan hacia el cauce del río",
+          "Las que pasan por el puente del río",
+          "Las más cortas, aunque pasen por zonas bajas"],
+      e: "INDECI indica identificar rutas que te dirijan a una zona alta, segura y alejada del cauce del río o de la quebrada." },
+    { tema: "inundaciones", q: "Un río de tu zona aumentó su caudal. ¿Qué haces?",
+      o: ["Evitas cruzarlo a pie y no regresas a la zona inundada hasta que Defensa Civil lo indique",
+          "Lo cruzas rápido a pie, mientras puedas",
+          "Te acercas a la orilla para ver cuánto sube",
+          "Regresas a casa apenas baja un poco"],
+      e: "INDECI recomienda evitar cruzar a pie los ríos que aumentaron su caudal y no regresar a la zona inundada hasta que las autoridades de Defensa Civil lo indiquen." },
+    { tema: "deslizamientos", q: "¿Dónde conviene ubicar las zonas seguras ante lluvias intensas?",
+      o: ["Alejadas de los ríos, las quebradas y las laderas inestables",
+          "Al pie de una ladera con grietas",
+          "Dentro de una quebrada seca",
+          "A la orilla del río, para ver el nivel del agua"],
+      e: "INDECI indica ubicar las zonas seguras lejos de ríos, quebradas y laderas inestables, porque pueden presentarse deslizamientos y huaycos." },
+    { tema: "incendios", q: "Vas a hacer una fogata en el campo. ¿Cómo lo haces de forma más segura?",
+      o: ["Lejos de árboles y pasto, delimitada con arena o piedras, con agua a mano y la apagas bien al irte",
+          "Junto a unos arbustos secos para que prenda rápido",
+          "Sin delimitarla, para que dé más calor",
+          "La dejas encendida para que se apague sola"],
+      e: "El Minedu recomienda hacer la fogata lejos de árboles, pasto y combustibles, delimitar el fuego con arena o piedras, tener a mano arena, tierra o agua y apagarla correctamente." },
+    { tema: "incendios", q: "Hay un incendio forestal cerca y sientes humo. ¿Qué haces?",
+      o: ["Mantienes la calma y evacúas a un área libre y segura, en dirección opuesta al humo, protegiéndote la nariz y la boca",
+          "Corres hacia el humo para ayudar a apagarlo",
+          "Cruzas las llamas para salir más rápido",
+          "Esperas en casa sin avisar a nadie"],
+      e: "Según el Minedu, hay que evacuar a un área libre y segura en dirección opuesta al humo, protegerse la nariz y la boca y no intentar apagar el fuego sin conocer los procedimientos." },
+    { tema: "incendios", q: "Vas en un vehículo y cruzas un sector con mucho humo de un incendio forestal. ¿Qué haces?",
+      o: ["Reduces la velocidad o te detienes, mantienes las luces encendidas y no sigues si el humo es denso",
+          "Aceleras para salir pronto del humo",
+          "Apagas las luces para no llamar la atención",
+          "Sigues a la misma velocidad sin mirar"],
+      e: "El Minedu indica reducir la velocidad o detenerse, mantener siempre las luces encendidas y no continuar el viaje si hay humo denso." }
+  ],
+
   fuenteDe: {
     sismos: "igp", inundaciones: "indeci", incendios: "minedu", deslizamientos: "indeci",
     mochila: "indeci", plan: "igp", numeros: "gobpe"

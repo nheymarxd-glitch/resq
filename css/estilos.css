@@ -234,3 +234,23 @@ ul.numeros a { display: inline-block; min-width: 3.2em; font-weight: 800; font-s
   * { transition: none !important; }
   .tile:hover { transform: none; }
 }
+
+/* Cuentas y ResQ Pro */
+.grupo-campo { margin-bottom: 12px; }
+.grupo-campo label { display: block; font-weight: 600; margin-bottom: 4px; }
+.campo { width: 100%; font: inherit; padding: 12px; border: 2px solid var(--borde); border-radius: 12px; background: #fff; color: var(--texto); min-height: 48px; }
+.campo:focus-visible { border-color: var(--guinda); }
+.mensaje { margin: 8px 0; font-weight: 600; }
+.mensaje:empty { display: none; }
+.mensaje-ok { color: var(--verde); }
+.mensaje-error { color: #a1001b; }
+.nota-demo { background: #fff8e1; border-left: 5px solid var(--amarillo); border-radius: 6px; padding: 10px 12px; font-size: .92rem; margin: 0 0 14px; }
+.insignia-pro { display: inline-block; background: var(--guinda); color: #fff; font-weight: 800; font-size: .75rem; letter-spacing: .5px; padding: 2px 10px; border-radius: 20px; margin-bottom: 6px; }
+.bloqueado { border: 2px dashed var(--borde); }
+.pro-guia { border-left: 5px solid var(--guinda); }
+.pro-guia h4 { color: var(--guinda); margin: 10px 0 4px; }
+.beneficios { padding-left: 18px; }
+.beneficios li { margin-bottom: 10px; }
+.datos-ubicacion, .puntos { padding-left: 18px; margin: 8px 0; }
+.puntos li { margin-bottom: 8px; }
+.enlace-boton { font: inherit; background: none; border: 0; color: var(--guinda); text-decoration: underline; cursor: pointer; padding: 4px; }

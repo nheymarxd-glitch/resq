@@ -24,7 +24,11 @@
     { h: "#memoria", t: "Memoria", s: "Encuentra las parejas" },
     { h: "#chat", t: "Chatbot ResQ", s: "Pregunta qué hacer" },
     { h: "#guias", t: "Guías rápidas", s: "Antes, durante y después" },
-    { h: "#progreso", t: "Mi progreso", s: "Tus puntajes" }
+    { h: "#progreso", t: "Mi progreso", s: "Tus puntajes" },
+    { h: "#pro", t: "ResQ Pro", s: "Precio: US$ 3" },
+    { h: "#quiz/pro", t: "Quiz Pro", s: "Función Pro" },
+    { h: "#ubicacion", t: "Mi ubicación", s: "Función Pro" },
+    { h: "#cuenta", t: "Mi cuenta", s: "Registro e inicio de sesión" }
   ];
 
   function inicio() {
@@ -65,6 +69,21 @@
     ]);
   }
 
+  // Indicaciones ampliadas de ResQ Pro: completas si el plan es Pro, bloqueadas si no.
+  function proGuia(id) {
+    var C2 = window.RESQ_CUENTAS, g = D.guiasPro[id];
+    if (!g) return null;
+    if (!C2.esPro()) return C2.bloqueo("Indicaciones ampliadas", "Paso a paso más detallado de esta guía, sacado de los documentos del IGP, INDECI y Minedu.");
+    var NOM = { antes: "Antes", durante: "Durante", despues: "Después" };
+    var nodos = [el("span", { class: "insignia-pro", text: "Pro" }), el("h3", { text: "Indicaciones ampliadas" })];
+    ["antes", "durante", "despues"].forEach(function (f) {
+      if (!g[f]) return;
+      nodos.push(el("h4", { text: NOM[f] }));
+      nodos.push(el("ul", null, g[f].map(function (x) { return el("li", { text: x }); })));
+    });
+    return el("div", { class: "tarjeta pro-guia" }, nodos);
+  }
+
   function guias(id) {
     if (!id || (!D.guias[id] && !GUIAS_EXTRA[id])) {
       vista.appendChild(el("div", { class: "cabecera-juego" }, [el("h2", { text: "Guías rápidas" }), el("p", { class: "sub", text: "Qué hacer antes, durante y después, con la fuente oficial de cada tema (IGP, INDECI y Minedu)." })]));
@@ -87,6 +106,7 @@
         if (f[0] === "antes" && g.notaAntes) t.appendChild(el("p", { class: "nota", text: g.notaAntes }));
         vista.appendChild(t);
       });
+      vista.appendChild(proGuia(id));
       cont = el("div", { class: "tarjeta" }, [
         el("a", { class: "boton", href: "#quiz/" + id, text: "Jugar el quiz de este tema" }),
         el("a", { class: "boton boton-sec", href: "#chat", text: "Preguntar al chatbot" })
@@ -182,7 +202,10 @@
     memoria: function () { J.memoria(vista); },
     chat: function () { window.RESQ_CHAT.montar(vista); },
     guias: guias,
-    progreso: progreso
+    progreso: progreso,
+    cuenta: function () { window.RESQ_CUENTAS.cuenta(vista); },
+    pro: function () { window.RESQ_CUENTAS.pro(vista); },
+    ubicacion: function () { window.RESQ_UBICACION.montar(vista); }
   };
 
   function navegar() {

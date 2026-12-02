@@ -84,7 +84,7 @@
 
     function empezar(t) {
       tema = t;
-      var base = t === "todos" ? D.quiz : D.quiz.filter(function (p) { return p.tema === t; });
+      var base = t === "pro" ? D.quizPro : t === "todos" ? D.quiz : D.quiz.filter(function (p) { return p.tema === t; });
       ronda = U.mezclar(base);
       if (t === "todos") ronda = ronda.slice(0, C.PREGUNTAS_POR_PARTIDA || 10);
       i = 0; aciertos = 0; falladas = [];
@@ -137,14 +137,17 @@
       pantallaFinal(cont, {
         titulo: pct >= meta ? "¡Estás preparado!" : "Sigue practicando",
         puntaje: pct + " %",
-        detalle: aciertos + " de " + ronda.length + " respuestas correctas" + (tema === "todos" ? "" : " · " + NOMBRE_TEMA[tema]),
+        detalle: aciertos + " de " + ronda.length + " respuestas correctas" + (tema === "todos" ? "" : tema === "pro" ? " · Quiz Pro" : " · " + NOMBRE_TEMA[tema]),
         mensaje: pct >= meta ? "Repasa las guías de vez en cuando para no olvidar qué hacer." : "Revisa las guías de ResQ y vuelve a intentarlo.",
         repaso: falladas.map(function (p) { return { t: p.q, e: p.e }; }),
         otraVez: function () { empezar(tema); }
       });
     }
 
-    if (temaInicial && (temaInicial === "todos" || NOMBRE_TEMA[temaInicial])) empezar(temaInicial);
+    if (temaInicial === "pro") {
+      if (window.RESQ_CUENTAS.esPro()) empezar("pro");
+      else cont.appendChild(window.RESQ_CUENTAS.bloqueo("El Quiz Pro es parte de ResQ Pro", "12 preguntas más de situaciones reales, con la explicación de la fuente oficial."));
+    } else if (temaInicial && (temaInicial === "todos" || NOMBRE_TEMA[temaInicial])) empezar(temaInicial);
     else elegir();
   }
 
